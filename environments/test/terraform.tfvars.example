@@ -1,0 +1,26 @@
+# Copy to terraform.tfvars (git-ignored) and fill in.
+# Landing Zone output terraform_state gives the bucket, key and Region.
+landing_zone_state_bucket = "REPLACE_WITH_LANDING_ZONE_STATE_BUCKET"
+landing_zone_state_key    = "landing-zone/test/terraform.tfstate"
+landing_zone_state_region = "REPLACE_WITH_STATE_BUCKET_REGION"
+
+# Entra groups (created by SCIM) -> Landing Zone permission sets
+group_assignments = {
+  readonly = {
+    group_display_name = "aws-readonly"
+    permission_set     = "ReadOnlyAccess"
+  }
+  developers = {
+    group_display_name = "aws-developers"
+    permission_set     = "DeveloperAccess"
+  }
+  security-auditors = {
+    group_display_name = "aws-security-auditors"
+    permission_set     = "SecurityAuditorAccess"
+  }
+  # Administrator access: assign to a group managed by Entra PIM for Groups (eligible-only).
+  admins = {
+    group_display_name = "aws-admins-pim"
+    permission_set     = "AdministratorAccess"
+  }
+}

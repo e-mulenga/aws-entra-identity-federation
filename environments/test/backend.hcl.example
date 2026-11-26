@@ -1,0 +1,5 @@
+# Landing Zone state bucket (Landing Zone output: terraform_state.bucket and .region)
+bucket       = "REPLACE_WITH_LANDING_ZONE_STATE_BUCKET"
+region       = "REPLACE_WITH_STATE_BUCKET_REGION"
+encrypt      = true
+use_lockfile = true
