@@ -6,6 +6,22 @@
 
 > Microsoft Entra ID as the external identity provider for the Landing Zone's AWS IAM Identity Center: SAML sign-in, SCIM-provisioned groups, and Terraform-managed group-to-permission-set assignments.
 
+> [!IMPORTANT]
+> **This repository is archived. The code now lives in the Landing Zone.**
+> The Entra ID group assignments and the optional IAM SAML fallback are part of the `iam-identity-center` module of [aws-enterprise-landing-zone-terraform](https://github.com/e-mulenga/aws-enterprise-landing-zone-terraform). Use that repository for new work. This one is kept as a reference for the design, the diagrams and the decision records.
+
+### Where each part moved
+
+| In this repository | In the Landing Zone |
+|---|---|
+| `group_assignments` (Entra group → permission set) | `entra_group_assignments` in `environments/common.tfvars`, using account keys (`security`, `logging`, `shared_services`, `development`, `production`) instead of account IDs |
+| `modules/iam_saml_fallback` | `enable_iam_saml_fallback` and `entra_saml_metadata_path`, in `modules/iam-identity-center/saml-fallback.tf` |
+| Assignment logic (`main.tf`) | `modules/iam-identity-center/entra-federation.tf` |
+| `assignments`, `fallback_role_arns`, `fallback_entra_role_values` outputs | `identity_center_entra_group_assignments`, `iam_saml_fallback_role_arns`, `iam_saml_fallback_entra_role_values` |
+| Landing Zone remote state consumption | Not needed: the module runs inside the Landing Zone |
+
+SCIM provisioning and the Entra enterprise application are still configured in Entra and Identity Center; the runbook in `docs/runbook.md` remains the guide for that part.
+
 ---
 
 ## 🎯 Business Problem Solved
@@ -133,3 +149,5 @@ Removing assignments ends access for the affected groups. The Identity Center in
 **Emmanuel Mulenga** — Multi-Cloud Engineer
 - 🌐 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/emmanuel-mulenga)
 - 💻 [![GitHub Profile](https://img.shields.io/badge/GitHub-e--mulenga-181717?style=flat&logo=github)](https://github.com/e-mulenga)
+
+---
